@@ -4,49 +4,51 @@
     <title>Be My Valentine 💖</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Romantic Google Font -->
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- Confetti Library -->
+    <!-- Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
         body {
             margin: 0;
             padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            background: linear-gradient(to bottom, #ffe6f0, #ffccd5);
-            overflow: hidden;
+            background: linear-gradient(135deg, #ffd6e8, #ffc2d1);
             font-family: 'Poppins', sans-serif;
+            overflow: hidden;
         }
 
         .container {
             position: relative;
             z-index: 2;
-            margin-top: 120px;
         }
 
         h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #d63384;
-            margin-bottom: 40px;
+            font-size: 4.5rem;
+            color: #c9184a;
+            margin-bottom: 50px;
         }
 
         button {
             padding: 15px 35px;
             font-size: 18px;
             margin: 15px;
-            cursor: pointer;
-            border-radius: 12px;
+            border-radius: 14px;
             border: none;
-            transition: 0.3s;
+            cursor: pointer;
+            transition: 0.3s ease;
         }
 
         #yesBtn {
-            background-color: #ff4d88;
+            background: #ff4d6d;
             color: white;
-            font-weight: 600;
         }
 
         #yesBtn:hover {
@@ -54,52 +56,53 @@
         }
 
         #noBtn {
-            background-color: #555;
+            background: #6c757d;
             color: white;
             position: relative;
         }
 
-        .celebration {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            color: #ff0066;
-            margin-top: 30px;
-        }
-
-        /* Floating Hearts */
-
-        .hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: hidden;
-            top: 0;
-            left: 0;
-            z-index: 1;
-        }
-
-        .hearts span {
+        /* Floating glowing hearts */
+        .heart {
             position: absolute;
-            bottom: -50px;
-            font-size: 24px;
-            animation: float 8s linear infinite;
-            opacity: 0.8;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 0, 100, 0.6);
+            transform: rotate(45deg);
+            animation: floatUp linear infinite;
+            border-radius: 3px;
         }
 
-        .hearts span:nth-child(1) { left: 10%; animation-duration: 6s; font-size: 20px; }
-        .hearts span:nth-child(2) { left: 25%; animation-duration: 8s; }
-        .hearts span:nth-child(3) { left: 40%; animation-duration: 7s; font-size: 30px; }
-        .hearts span:nth-child(4) { left: 55%; animation-duration: 10s; }
-        .hearts span:nth-child(5) { left: 70%; animation-duration: 6s; font-size: 22px; }
-        .hearts span:nth-child(6) { left: 80%; animation-duration: 9s; }
-        .hearts span:nth-child(7) { left: 90%; animation-duration: 7s; font-size: 28px; }
-        .hearts span:nth-child(8) { left: 50%; animation-duration: 11s; }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 0, 100, 0.6);
+            border-radius: 50%;
+        }
 
-        @keyframes float {
-            0% { transform: translateY(0); opacity: 0; }
-            10% { opacity: 1; }
-            100% { transform: translateY(-110vh); opacity: 0; }
+        .heart::before { top: -7px; left: 0; }
+        .heart::after { left: -7px; top: 0; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message {
+            animation: fadeIn 1.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
 
     </style>
@@ -107,22 +110,11 @@
 
 <body>
 
-<div class="hearts">
-  <span>💖</span>
-  <span>💗</span>
-  <span>💘</span>
-  <span>💝</span>
-  <span>💕</span>
-  <span>💞</span>
-  <span>💓</span>
-  <span>❤️</span>
-</div>
-
 <div class="container">
     <h1>Will you be my Valentine? 💖</h1>
 
     <button id="yesBtn">Yes 💕</button>
-    <button id="noBtn">No 😢</button>
+    <button id="noBtn">No</button>
 
     <div id="message"></div>
 </div>
@@ -133,46 +125,75 @@
     const message = document.getElementById("message");
 
     const noTexts = [
-        "No 😢",
-        "Are you sure? 🥺",
-        "Really sure? 😭",
-        "Think again 💔",
-        "Please? 💕",
-        "Don’t do this 😩",
-        "I’ll cry 😭",
-        "Last chance 😳"
+        "Think again 😉",
+        "You sure about that? 😌",
+        "That’s risky 😏",
+        "Are you though? 😎",
+        "Try again 💫",
+        "Not so fast 😼",
+        "We both know… 😌"
     ];
 
-    let noClickCount = 0;
+    let noIndex = 0;
 
-    // Make No button run away + change text
     noBtn.addEventListener("mouseover", function() {
-        const x = Math.random() * window.innerWidth - 100;
-        const y = Math.random() * window.innerHeight - 100;
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 100);
 
         noBtn.style.position = "absolute";
         noBtn.style.left = x + "px";
         noBtn.style.top = y + "px";
 
-        noClickCount++;
-        if (noClickCount < noTexts.length) {
-            noBtn.innerText = noTexts[noClickCount];
+        if (noIndex < noTexts.length - 1) {
+            noIndex++;
+            noBtn.innerText = noTexts[noIndex];
         }
     });
 
-    // YES celebration
     yesBtn.addEventListener("click", function() {
 
-        // Confetti burst
+        // Confetti
         confetti({
-            particleCount: 200,
-            spread: 100,
+            particleCount: 250,
+            spread: 120,
             origin: { y: 0.6 }
         });
 
-        message.innerHTML = "<div class='celebration'>YAYYYY 💖🥰 You just made me the happiest person alive!</div>";
+        // Hide buttons
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+
+        // Show final message
+        message.innerHTML = `
+            <div class="final-message" style="margin-top:40px;">
+                <div style="font-family:'Dancing Script', cursive; font-size:3.5rem; color:#c9184a;">
+                    The only right answer 💖
+                </div>
+                <div style="margin-top:15px; font-size:1.7rem;">
+                    Us. Always.
+                </div>
+            </div>
+        `;
     });
+
+    // Generate floating hearts continuously
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 400);
 </script>
 
 </body>
 </html>
+
