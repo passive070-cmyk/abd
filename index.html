@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Romantic Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffe6f0, #ffccd5);
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            margin-top: 120px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #d63384;
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            margin: 15px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+            font-weight: 600;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #555;
+            color: white;
+            position: relative;
+        }
+
+        .celebration {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff0066;
+            margin-top: 30px;
+        }
+
+        /* Floating Hearts */
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .hearts span {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: float 8s linear infinite;
+            opacity: 0.8;
+        }
+
+        .hearts span:nth-child(1) { left: 10%; animation-duration: 6s; font-size: 20px; }
+        .hearts span:nth-child(2) { left: 25%; animation-duration: 8s; }
+        .hearts span:nth-child(3) { left: 40%; animation-duration: 7s; font-size: 30px; }
+        .hearts span:nth-child(4) { left: 55%; animation-duration: 10s; }
+        .hearts span:nth-child(5) { left: 70%; animation-duration: 6s; font-size: 22px; }
+        .hearts span:nth-child(6) { left: 80%; animation-duration: 9s; }
+        .hearts span:nth-child(7) { left: 90%; animation-duration: 7s; font-size: 28px; }
+        .hearts span:nth-child(8) { left: 50%; animation-duration: 11s; }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="hearts">
+  <span>💖</span>
+  <span>💗</span>
+  <span>💘</span>
+  <span>💝</span>
+  <span>💕</span>
+  <span>💞</span>
+  <span>💓</span>
+  <span>❤️</span>
+</div>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    const noTexts = [
+        "No 😢",
+        "Are you sure? 🥺",
+        "Really sure? 😭",
+        "Think again 💔",
+        "Please? 💕",
+        "Don’t do this 😩",
+        "I’ll cry 😭",
+        "Last chance 😳"
+    ];
+
+    let noClickCount = 0;
+
+    // Make No button run away + change text
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * window.innerWidth - 100;
+        const y = Math.random() * window.innerHeight - 100;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        noClickCount++;
+        if (noClickCount < noTexts.length) {
+            noBtn.innerText = noTexts[noClickCount];
+        }
+    });
+
+    // YES celebration
+    yesBtn.addEventListener("click", function() {
+
+        // Confetti burst
+        confetti({
+            particleCount: 200,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+
+        message.innerHTML = "<div class='celebration'>YAYYYY 💖🥰 You just made me the happiest person alive!</div>";
+    });
+</script>
+
+</body>
+</html>
