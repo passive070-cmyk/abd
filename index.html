@@ -4,8 +4,8 @@
     <title>Be My Valentine 💖</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -19,8 +19,8 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(135deg, #ffd6e8, #ffc2d1);
-            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe0ec, #ffc2d1);
+            font-family: 'Playfair Display', serif;
             overflow: hidden;
         }
 
@@ -30,20 +30,22 @@
         }
 
         h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4.5rem;
-            color: #c9184a;
-            margin-bottom: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #b5179e;
+            margin-bottom: 60px;
+            transition: opacity 0.5s ease;
         }
 
         button {
             padding: 15px 35px;
             font-size: 18px;
             margin: 15px;
-            border-radius: 14px;
+            border-radius: 20px;
             border: none;
             cursor: pointer;
-            transition: 0.3s ease;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+            font-family: 'Playfair Display', serif;
         }
 
         #yesBtn {
@@ -61,7 +63,7 @@
             position: relative;
         }
 
-        /* Floating glowing hearts */
+        /* Floating Hearts */
         .heart {
             position: absolute;
             width: 15px;
@@ -86,19 +88,24 @@
         .heart::after { left: -7px; top: 0; }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(45deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-120vh) rotate(45deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
         }
 
         .final-message {
-            animation: fadeIn 1.5s ease forwards;
             opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .final-message h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #b5179e;
+        }
+
+        .final-message p {
+            font-size: 1.8rem;
+            margin-top: 15px;
         }
 
         @keyframes fadeIn {
@@ -111,7 +118,7 @@
 <body>
 
 <div class="container">
-    <h1>Will you be my Valentine? 💖</h1>
+    <h1 id="mainTitle">Will you be my Valentine?</h1>
 
     <button id="yesBtn">Yes 💕</button>
     <button id="noBtn">No</button>
@@ -123,6 +130,7 @@
     const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
     const message = document.getElementById("message");
+    const title = document.getElementById("mainTitle");
 
     const noTexts = [
         "Think again 😉",
@@ -136,47 +144,57 @@
 
     let noIndex = 0;
 
+    // Hover run-away (safe area)
     noBtn.addEventListener("mouseover", function() {
-        const x = Math.random() * (window.innerWidth - 150);
-        const y = Math.random() * (window.innerHeight - 100);
-
-        noBtn.style.position = "absolute";
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
 
         if (noIndex < noTexts.length - 1) {
             noIndex++;
             noBtn.innerText = noTexts[noIndex];
         }
+
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth - 20;
+        const maxY = window.innerHeight - btnHeight - 20;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
     });
 
+    // YES
     yesBtn.addEventListener("click", function() {
 
-        // Confetti
         confetti({
             particleCount: 250,
             spread: 120,
             origin: { y: 0.6 }
         });
 
-        // Hide buttons
-        yesBtn.style.display = "none";
-        noBtn.style.display = "none";
+        // Hide original content
+        title.style.opacity = "0";
+        yesBtn.style.opacity = "0";
+        noBtn.style.opacity = "0";
 
-        // Show final message
-        message.innerHTML = `
-            <div class="final-message" style="margin-top:40px;">
-                <div style="font-family:'Dancing Script', cursive; font-size:3.5rem; color:#c9184a;">
-                    The only right answer 💖
+        setTimeout(() => {
+            title.style.display = "none";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+
+            message.innerHTML = `
+                <div class="final-message">
+                    <h2>The only right answer 💖</h2>
+                    <p>Us. Always.</p>
                 </div>
-                <div style="margin-top:15px; font-size:1.7rem;">
-                    Us. Always.
-                </div>
-            </div>
-        `;
+            `;
+        }, 500);
     });
 
-    // Generate floating hearts continuously
+    // Floating hearts generator
     function createHeart() {
         const heart = document.createElement("div");
         heart.classList.add("heart");
@@ -196,4 +214,5 @@
 
 </body>
 </html>
+
 
